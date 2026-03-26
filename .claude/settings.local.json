@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \":*)",
+      "Bash(open /Users/yoonmacbook/Desktop/AI자료/크로확장파일/nano2-prompt/index.html)",
+      "WebSearch",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:www.vellum.ai)"
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NanoBanana Prompt Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── 왼쪽 사이드바 ── -->
+    <nav id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-logo">🍌</span>
+        <div class="brand-info">
+          <span class="brand-name">NanoBanana</span>
+          <span class="brand-sub">Prompt Generator</span>
+        </div>
+        <span class="version-badge">v4.0</span>
+      </div>
+
+      <div class="sidebar-section-label">MENU</div>
+      <div class="sidebar-nav" id="sidebarNav"></div>
+
+      <div class="sidebar-footer">
+        <button id="themeToggle" class="icon-btn" title="라이트/다크 모드">🌙</button>
+        <button id="resetAll" class="btn btn-danger btn-sm">초기화</button>
+      </div>
+    </nav>
+
+    <!-- ── 가운데 콘텐츠 영역 ── -->
+    <main id="contentArea">
+      <div class="content-header">
+        <div class="content-title-wrap">
+          <div class="content-icon-wrap">
+            <span class="content-icon" id="contentIcon">🎯</span>
+          </div>
+          <div>
+            <h2 class="content-title" id="contentTitle">기본 베이스</h2>
+            <p class="content-subtitle" id="contentSubtitle">항상 프롬프트 맨 앞에 삽입되는 기본 지시문</p>
+          </div>
+        </div>
+      </div>
+      <div id="sectionsContainer"></div>
+    </main>
+
+    <!-- ── 오른쪽 출력 패널 ── -->
+    <aside class="output-panel" id="outputPanel">
+      <div class="output-header">
+        <span class="output-title">생성된 프롬프트</span>
+        <div class="output-actions">
+          <button id="toggleOutputMode" class="btn btn-sm btn-outline">전체 보기</button>
+          <button id="copyAll" class="btn btn-sm btn-primary">전체 복사</button>
+        </div>
+      </div>
+      <div id="outputContent" class="output-content"></div>
+      <div class="output-negative" id="outputNegative"></div>
+
+      <!-- 3D 장면 뷰어 -->
+      <div class="viewer3d-inline">
+        <div class="viewer3d-inline-header">
+          <span class="viewer3d-inline-title">🎬 3D 장면 뷰어</span>
+          <span class="viewer3d-inline-hint">드래그: 회전 | 스크롤: 줌</span>
+          <button id="viewer3dReset" class="btn btn-sm btn-outline">↺</button>
+        </div>
+        <canvas id="viewer3dCanvas" width="400" height="240"></canvas>
+        <div class="viewer3d-legend">
+          <span class="v3d-item"><span class="v3d-dot" style="background:#F5A623"></span>조명 1</span>
+          <span class="v3d-item"><span class="v3d-dot" style="background:#4CAF50"></span>조명 2</span>
+          <span class="v3d-item"><span class="v3d-dot" style="background:#42A5F5"></span>조명 3</span>
+          <span class="v3d-item"><span class="v3d-dot" style="background:#CE93D8"></span>카메라</span>
+          <span class="v3d-hint">OFF 조명 숨김</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="data/options.js"></script>
+  <script src="viewer3d.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
